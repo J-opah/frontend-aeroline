@@ -1,26 +1,9 @@
 <div class="airline-wrap">
   <!-- LEFT PANEL -->
   <div class="left-panel" style="flex: 0.5">
-    <svg
-      class="flight-deco"
-      viewBox="0 0 460 700"
-      xmlns="http://www.w3.org/2000/svg"
-      preserveAspectRatio="xMidYMid slice"
-    >
-      <path
-        d="M 80 600 Q 200 400 380 120"
-        stroke="rgba(201,168,76,0.08)"
-        stroke-width="1"
-        fill="none"
-        stroke-dasharray="4 8"
-      />
-      <path
-        d="M 20 500 Q 180 300 420 80"
-        stroke="rgba(111,163,204,0.06)"
-        stroke-width="1"
-        fill="none"
-        stroke-dasharray="3 10"
-      />
+    <svg class="flight-deco" viewBox="0 0 460 700" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <path d="M 80 600 Q 200 400 380 120" stroke="rgba(201,168,76,0.08)" stroke-width="1" fill="none" stroke-dasharray="4 8" />
+      <path d="M 20 500 Q 180 300 420 80" stroke="rgba(111,163,204,0.06)" stroke-width="1" fill="none" stroke-dasharray="3 10" />
       <circle cx="380" cy="120" r="4" fill="rgba(201,168,76,0.3)" />
       <circle cx="420" cy="80" r="3" fill="rgba(111,163,204,0.2)" />
     </svg>
@@ -28,9 +11,7 @@
     <div class="logo-area">
       <div class="logo-icon">
         <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path
-            d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"
-          />
+          <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" />
         </svg>
       </div>
       <div class="logo-text">AERO<span>VELA</span></div>
@@ -39,9 +20,7 @@
     <div class="hero-copy">
       <div class="tagline">Sua jornada, redefinida</div>
       <h1>Voar com <em>elegância</em> é uma arte</h1>
-      <p>
-        Destinos exclusivos, conforto premium e uma experiência que começa antes mesmo do embarque.
-      </p>
+      <p>Destinos exclusivos, conforto premium e uma experiência que começa antes mesmo do embarque.</p>
     </div>
 
     <div class="stats-row">
@@ -67,7 +46,7 @@
       <div class="form-header">
         <h2>Bem-vindo de volta à AeroVela!</h2>
         <p>Acesse sua conta para gerenciar viagens e milhas</p>
-        <p>Você está logado como username.</p>
+        <p>Você está logado como {{ username }}.</p>
       </div>
 
       <!-- Flight Management Section -->
@@ -100,13 +79,7 @@
 
         <!-- Search -->
         <div class="search-section">
-          <input
-            type="text"
-            placeholder="Buscar voos..."
-            [(ngModel)]="searchQuery"
-            (input)="onSearch()"
-            class="search-input"
-          />
+          <input type="text" placeholder="Buscar voos..." [(ngModel)]="searchQuery" (input)="onSearch()" class="search-input" />
         </div>
 
         <!-- Flights Table -->
@@ -117,6 +90,8 @@
                 <th>Número</th>
                 <th>Origem</th>
                 <th>Destino</th>
+                <th>Entrada</th>
+                <th>Saida</th>
                 <th>Status</th>
                 <th>Ações</th>
               </tr>
@@ -131,6 +106,8 @@
                 <td class="flight-number">{{ flight.num }}</td>
                 <td class="flight-route">{{ flight.orig }}</td>
                 <td class="flight-route">{{ flight.dest }}</td>
+                <td class="flight-time">{{ flight.entrada }}</td>
+                <td class="flight-time">{{ flight.saida }}</td>
                 <td>
                   <span class="badge" [ngClass]="getStatusClass(flight.status)">
                     {{ flight.status }}
@@ -138,12 +115,8 @@
                 </td>
                 <td>
                   <div class="actions">
-                    <button class="btn btn-sm btn-edit" (click)="openEditModal(flight)">
-                      Editar
-                    </button>
-                    <button class="btn btn-sm btn-delete" (click)="openDeleteModal(flight.id)">
-                      Excluir
-                    </button>
+                    <button class="btn btn-sm btn-edit" (click)="openEditModal(flight)">Editar</button>
+                    <button class="btn btn-sm btn-delete" (click)="openDeleteModal(flight.id)">Excluir</button>
                   </div>
                 </td>
               </tr>
@@ -167,30 +140,42 @@
               <input
                 id="flight-num"
                 type="text"
-                [(ngModel)]="currentFlight.num"
+                [value]="currentFlight ? currentFlight.seat.toUpperCase() + '-' + formatNumber(currentFlight.id) : '-'"
                 name="num"
                 required
+                disabled
               />
             </div>
             <div class="form-group">
-              <label for="flight-orig">Origem</label>
-              <input
-                id="flight-orig"
-                type="text"
-                [(ngModel)]="currentFlight.orig"
-                name="orig"
-                required
-              />
+              <label for="flight-num">Assento</label>
+
+              <select id="flight-num" [(ngModel)]="currentFlight.seat" name="num" required>
+                <option value="">Seleccione um assento</option>
+
+                <option *ngFor="let seat of seats" [value]="seat">
+                  {{ seat }}
+                </option>
+              </select>
             </div>
-            <div class="form-group">
-              <label for="flight-dest">Destino</label>
-              <input
-                id="flight-dest"
-                type="text"
-                [(ngModel)]="currentFlight.dest"
-                name="dest"
-                required
-              />
+            <div style="display: flex; flex-direction: row; flex: 1">
+              <div class="form-group" style="width: 50%">
+                <label for="flight-orig">Origem</label>
+                <input id="flight-orig" style="margin-right: 10px" type="text" [(ngModel)]="currentFlight.orig" name="orig" required />
+              </div>
+              <div class="form-group" style="width: 50%">
+                <label for="flight-dest">Destino</label>
+                <input id="flight-dest" type="text" [(ngModel)]="currentFlight.dest" name="dest" required />
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: row; flex: 1">
+              <div class="form-group" style="width: 50%">
+                <label for="flight-dest">Entrada</label>
+                <input id="flight-dest" style="margin-right: 10px" type="number" max="23" min="0" [(ngModel)]="currentFlight.entrada" name="dest" required />
+              </div>
+              <div class="form-group" style="width: 50%">
+                <label for="flight-dest">Saida</label>
+                <input id="flight-dest" type="number" max="23" min="0" [(ngModel)]="currentFlight.saida" name="dest" required />
+              </div>
             </div>
             <div class="form-group">
               <label for="flight-status">Status</label>
@@ -201,9 +186,7 @@
               </select>
             </div>
             <div class="modal-actions">
-              <button type="button" class="btn btn-secondary" (click)="closeModals()">
-                Cancelar
-              </button>
+              <button type="button" class="btn btn-secondary" (click)="closeModals()">Cancelar</button>
               <button type="submit" class="btn btn-primary">Salvar</button>
             </div>
           </form>
@@ -217,7 +200,7 @@
           <h3>Mapa de Assentos</h3>
           <button class="modal-close" (click)="closeChairsModal()">&times;</button>
         </div> -->
-        <app-modal-chairs (close)="closeChairsModal()"></app-modal-chairs>
+        <app-modal-chairs (close)="closeChairsModal()" [occupied]="occupied()" [hourMaxVolume]="hourMaxVolume()"></app-modal-chairs>
       </div>
     </div>
 

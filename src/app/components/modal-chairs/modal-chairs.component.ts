@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, Output, EventEmitter, ViewEncapsulation } from '@angular/core';
+import { Component, AfterViewInit, Output, EventEmitter, ViewEncapsulation, input } from '@angular/core';
 
 @Component({
   selector: 'app-modal-chairs',
@@ -12,40 +12,8 @@ export class ModalChairsComponent implements AfterViewInit {
   @Output() close = new EventEmitter<void>();
   cols = ['A', 'B', 'C', 'D', 'E', 'F'];
 
-  occupied = new Set([
-    '1A',
-    '1D',
-    '2B',
-    '2F',
-    '3A',
-    '3C',
-    '4B',
-    '4E',
-    '5A',
-    '5D',
-    '5F',
-    '6C',
-    '6E',
-    '7A',
-    '7B',
-    '8D',
-    '8F',
-    '9A',
-    '9C',
-    '9E',
-    '10B',
-    '10F',
-    '11A',
-    '11D',
-    '12C',
-    '12E',
-    '13B',
-    '13F',
-    '14A',
-    '14D',
-    '15C',
-    '15E',
-  ]);
+  occupied = input<Set<string>>(new Set());
+  hourMaxVolume = input<number | null>(null);
 
   selected: string | null = null;
 
@@ -78,11 +46,11 @@ export class ModalChairsComponent implements AfterViewInit {
 
         const id = `${r}${c}`;
         const seat = document.createElement('div');
-        seat.className = 'seat ' + (this.occupied.has(id) ? 'active' : 'empty');
+        seat.className = 'seat ' + (this.occupied().has(id) ? 'active' : 'empty');
         seat.textContent = id;
         seat.setAttribute('data-id', id);
 
-        if (!this.occupied.has(id)) {
+        if (!this.occupied().has(id)) {
           seat.onclick = () => this.selectSeat(id, seat);
         }
 
