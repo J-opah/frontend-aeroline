@@ -1,0 +1,155 @@
+<div class="airline-wrap">
+  <!-- LEFT PANEL -->
+  <div class="left-panel">
+    <svg
+      class="flight-deco"
+      viewBox="0 0 460 700"
+      xmlns="http://www.w3.org/2000/svg"
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <path
+        d="M 80 600 Q 200 400 380 120"
+        stroke="rgba(201,168,76,0.08)"
+        stroke-width="1"
+        fill="none"
+        stroke-dasharray="4 8"
+      />
+      <path
+        d="M 20 500 Q 180 300 420 80"
+        stroke="rgba(111,163,204,0.06)"
+        stroke-width="1"
+        fill="none"
+        stroke-dasharray="3 10"
+      />
+      <circle cx="380" cy="120" r="4" fill="rgba(201,168,76,0.3)" />
+      <circle cx="420" cy="80" r="3" fill="rgba(111,163,204,0.2)" />
+    </svg>
+
+    <div class="logo-area">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"
+          />
+        </svg>
+      </div>
+      <div class="logo-text">AERO<span>VELA</span></div>
+    </div>
+
+    <div class="hero-copy">
+      <div class="tagline">Sua jornada, redefinida</div>
+      <h1>Voar com <em>elegância</em> é uma arte</h1>
+      <p>
+        Destinos exclusivos, conforto premium e uma experiência que começa antes
+        mesmo do embarque.
+      </p>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-num">140+</div>
+        <div class="stat-label">Destinos</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Pontualidade</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4.9★</div>
+        <div class="stat-label">Avaliação</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="right-panel">
+    <div class="form-header">
+      <h2>Bem-vindo de volta</h2>
+      <p>Acesse sua conta para gerenciar viagens e milhas</p>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label">E-mail ou CPF</label>
+      <input
+        class="field-input"
+        type="text"
+        placeholder="seu@email.com"
+        [(ngModel)]="username"
+        name="username"
+      />
+    </div>
+
+    <div class="field-group">
+      <label class="field-label">Senha</label>
+      <input
+        class="field-input"
+        type="password"
+        placeholder="••••••••"
+        [(ngModel)]="password"
+        name="password"
+      />
+    </div>
+
+    <div class="field-row">
+      <label class="remember-check">
+        <input type="checkbox" /> Lembrar acesso
+      </label>
+      <button class="forgot-link">Esqueci a senha</button>
+    </div>
+
+    <button class="btn-login" (click)="onLogin()">Entrar na conta</button>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-text">ou</div>
+      <div class="divider-line"></div>
+    </div>
+
+    <button class="btn-guest">Continuar como visitante</button>
+
+    <div class="signup-text">Não tem conta? <a>Cadastre-se grátis</a></div>
+
+    <!-- COLOR PALETTE -->
+    <div class="palette-section">
+      <div class="palette-title">Paleta de cores — AeroVela</div>
+      <div class="palette-swatches">
+        <div class="swatch">
+          <div class="swatch-color" style="background: #0a1628"></div>
+          <div class="swatch-name">Azul<br />Noite</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #132240"></div>
+          <div class="swatch-name">Azul<br />Meia Noite</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #1a3060"></div>
+          <div class="swatch-name">Azul<br />Oceano</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #c9a84c"></div>
+          <div class="swatch-name">Ouro<br />Premium</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #e8c97a"></div>
+          <div class="swatch-name">Ouro<br />Claro</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #f5e8c0"></div>
+          <div class="swatch-name">Ouro<br />Pálido</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #6fa3cc"></div>
+          <div class="swatch-name">Céu<br />Azul</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #d6e8f4"></div>
+          <div class="swatch-name">Nuvem<br />Suave</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #fafcff"></div>
+          <div class="swatch-name">Branco<br />Polar</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

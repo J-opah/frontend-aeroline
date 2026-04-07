@@ -1,0 +1,39 @@
+<div class="overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="modal-flight">AV-002 — Mapa de Assentos</div>
+        <div class="modal-route">GIG Rio de Janeiro &nbsp;→&nbsp; JFK Nova York</div>
+      </div>
+      <button class="close-btn" (click)="close.emit()">✕</button>
+    </div>
+
+    <div class="legend">
+      <div class="leg-item">
+        <div class="leg-box leg-empty">1</div>
+        Vazio
+      </div>
+      <div class="leg-item">
+        <div class="leg-box leg-active">1</div>
+        Ocupado
+      </div>
+      <div class="leg-item">
+        <div class="leg-box leg-selected">1</div>
+        Selecionado
+      </div>
+    </div>
+
+    <div class="cabin">
+      <div class="class-label">Primeira Classe</div>
+      <div class="rows-grid" id="first-class"></div>
+
+      <div class="class-label">Classe Econômica</div>
+      <div class="rows-grid" id="economy"></div>
+    </div>
+
+    <div class="modal-footer">
+      <div class="footer-info">Selecionado: <strong id="sel-label">nenhum</strong></div>
+      <button class="btn-confirm" id="btn-ok" disabled (click)="confirm()">Confirmar</button>
+    </div>
+  </div>
+</div>
