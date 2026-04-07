@@ -2,12 +2,13 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Observable, BehaviorSubject } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class LoginService {
-  private apiUrl = 'http://localhost:3333/api/login';
+  private apiUrl = environment.apiBaseUrl + '/login';
   private currentUsername = '';
   private currentPassword = '';
 
@@ -24,7 +25,7 @@ export class LoginService {
 
   constructor(
     private http: HttpClient,
-    private router: Router,
+    private router: Router
   ) {}
 
   login(username: string, password: string): Observable<any> {
@@ -38,10 +39,7 @@ export class LoginService {
         // Verificar que la respuesta tenga status 200 OK
         // Nota: HttpClient automáticamente lanza error para status >= 400,
         // pero podemos verificar el status si está disponible en la respuesta
-        if (
-          response &&
-          (response.status === 200 || response.status === undefined)
-        ) {
+        if (response && (response.status === 200 || response.status === undefined)) {
           // Login exitoso, guardar credenciales y redirigir a home
           this.currentUsername = username;
           this.currentPassword = password;

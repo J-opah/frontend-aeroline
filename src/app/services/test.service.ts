@@ -2,18 +2,19 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { LoginService } from './login.service';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class TestService {
-  private baseUrl = 'http://localhost:3333/api/test';
+  private baseUrl = environment.apiBaseUrl + '/test';
   private username = ''; // Default credentials, can be configured
   private password = '';
 
   constructor(
     private http: HttpClient,
-    private loginService: LoginService,
+    private loginService: LoginService
   ) {
     // Observar cambios en las credenciales del LoginService
     this.loginService.credentials$.subscribe((credentials) => {
