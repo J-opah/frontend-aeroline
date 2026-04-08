@@ -1,7 +1,7 @@
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=DM+Sans:wght@300;400;500&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=DM+Sans:wght@300;400;500&display=swap');
 
 body {
-  font-family: "DM Sans", sans-serif;
+  font-family: 'DM Sans', sans-serif;
   background-color: #f8f9fa;
 }
 
@@ -16,7 +16,7 @@ h1 {
   color: var(--white);
   margin-bottom: 1rem;
   text-align: center;
-  font-family: "Cormorant Garamond", serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 2.5rem;
 }
 
@@ -141,7 +141,7 @@ h2 {
   border: 1px solid #ddd;
   border-radius: 4px;
   font-size: 1rem;
-  font-family: "DM Sans", sans-serif;
+  font-family: 'DM Sans', sans-serif;
 
   &:focus {
     outline: none;
@@ -154,7 +154,7 @@ h2 {
 .table-container {
   overflow-x: auto;
   overflow-y: auto;
-  max-height: 300px;
+  max-height: 200px;
   border-radius: 8px;
   border: 1px solid #ddd;
 }
@@ -244,7 +244,7 @@ h2 {
   cursor: pointer;
   font-size: 0.9rem;
   font-weight: 500;
-  font-family: "DM Sans", sans-serif;
+  font-family: 'DM Sans', sans-serif;
   transition: all 0.3s ease;
 
   &.btn-primary {
@@ -370,7 +370,7 @@ h2 {
     border: 1px solid #ddd;
     border-radius: 4px;
     font-size: 1rem;
-    font-family: "DM Sans", sans-serif;
+    font-family: 'DM Sans', sans-serif;
 
     &:focus {
       outline: none;

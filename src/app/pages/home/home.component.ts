@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { ModalChairsComponent } from '../../components/modal-chairs/modal-chairs.component';
 import { FlightsService } from '../../services/flights.service';
 import { LoginService } from '../../services/login.service';
+import { catchError, EMPTY, finalize, tap } from 'rxjs';
 
 export interface Flight {
   id: number;
@@ -173,54 +174,68 @@ export class HomeComponent implements OnInit {
   }
 
   saveFlight(): void {
-    if (
-      !this.currentFlight.seat.trim() ||
-      !this.currentFlight.entrada ||
-      !this.currentFlight.saida ||
-      (this.currentFlight.orig && !this.currentFlight.orig.trim()) ||
-      (this.currentFlight.dest && !this.currentFlight.dest.trim())
-    ) {
-      return;
-    }
+    if (!this.isValidFlight()) return;
 
-    if (this.showEditModal) {
-      // Edit existing flight
-      const index = this.records.findIndex((r) => r.id === this.currentFlight.id);
-      if (index !== -1) {
-        this.records[index] = { ...this.currentFlight };
-      }
+    const payload = this.buildPayload(this.currentFlight);
+
+    this.flightsService
+      .createFlight(payload)
+      .pipe(
+        tap((response) => {
+          console.log(this.showEditModal ? 'Flight updated successfully:' : 'Flight created successfully:', response);
+        }),
+        tap(() => this.upsertRecord()),
+        tap(() => this.refreshData()),
+        catchError((error) => {
+          console.error('Error saving flight:', error);
+          return EMPTY;
+        }),
+        finalize(() => this.closeModals())
+      )
+      .subscribe();
+  }
+
+  private isValidFlight(): boolean {
+    const f = this.currentFlight;
+
+    return !!(f.seat?.trim() && f.entrada && f.saida && f.saida > f.entrada && (!f.orig || f.orig.trim()) && (!f.dest || f.dest.trim()));
+  }
+
+  private buildPayload(flight: any) {
+    return {
+      ...flight,
+      status: flight.status.trim().toUpperCase(),
+      num: `AV-${this.formatNumber(flight.id)}`,
+    };
+  }
+
+  private upsertRecord(): void {
+    const index = this.records.findIndex((r) => r.id === this.currentFlight.id);
+
+    const newRecord = {
+      ...this.currentFlight,
+      num: `AV-${this.formatNumber(this.currentFlight.id)}`,
+      id: this.showEditModal && index !== -1 ? this.currentFlight.id : this.generateId(),
+    };
+
+    if (this.showEditModal && index !== -1) {
+      this.records[index] = newRecord;
     } else {
-      // Create new flight
-
-      const payload = {
-        ...this.currentFlight,
-        status: this.currentFlight.status.trim().toUpperCase(),
-        num: `AV-${this.formatNumber(this.currentFlight.id)}`,
-      };
-      this.flightsService.createFlight(payload).subscribe({
-        next: (createdFlight) => {
-          console.log('Flight created successfully:', createdFlight);
-          this.records.push({
-            ...this.currentFlight,
-            num: `AV-${this.formatNumber(this.currentFlight.id)}`,
-            id: this.records.length > 0 ? Math.max(...this.records.map((r) => r.id)) + 1 : 1,
-          });
-          this.filteredRecords = [...this.records];
-          this.onSearch(); // Reapply search filter
-
-          this.seats = this.seats.filter((s) => !this.records.some((f) => f.seat === s));
-
-          this.updateOccupiedSeats(this.records);
-        },
-        error: (error) => {
-          console.error('Error creating flight:', error);
-        },
-      });
+      this.records.push(newRecord);
     }
+  }
 
+  private generateId(): number {
+    return this.records.length > 0 ? Math.max(...this.records.map((r) => r.id)) + 1 : 1;
+  }
+
+  private refreshData(): void {
     this.filteredRecords = [...this.records];
-    this.onSearch(); // Reapply search filter
-    this.closeModals();
+    this.onSearch();
+
+    this.seats = this.seats.filter((s) => !this.records.some((f) => f.seat === s));
+
+    this.updateOccupiedSeats(this.records);
   }
 
   openDeleteModal(flightId: number): void {

@@ -1,5 +1,5 @@
 /* You can add global styles to this file, and also import other style files */
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap');
 
 .app-body {
   margin: 0;
@@ -21,8 +21,8 @@
 }
 
 .airline-wrap {
-  font-family: "DM Sans", sans-serif;
-  min-height: 700px;
+  font-family: 'DM Sans', sans-serif;
+  height: 100vh;
   background: var(--navy);
   display: flex;
   overflow: hidden;
@@ -43,34 +43,26 @@
 }
 
 .left-panel::before {
-  content: "";
+  content: '';
   position: absolute;
   top: -80px;
   left: -80px;
   width: 380px;
   height: 380px;
   border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(201, 168, 76, 0.08) 0%,
-    transparent 70%
-  );
+  background: radial-gradient(circle, rgba(201, 168, 76, 0.08) 0%, transparent 70%);
   pointer-events: none;
 }
 
 .left-panel::after {
-  content: "";
+  content: '';
   position: absolute;
   bottom: -60px;
   right: -40px;
   width: 280px;
   height: 280px;
   border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(111, 163, 204, 0.1) 0%,
-    transparent 70%
-  );
+  background: radial-gradient(circle, rgba(111, 163, 204, 0.1) 0%, transparent 70%);
   pointer-events: none;
 }
 
@@ -108,7 +100,7 @@
 }
 
 .logo-text {
-  font-family: "Cormorant Garamond", serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 22px;
   font-weight: 600;
   color: var(--white);
@@ -133,7 +125,7 @@
 }
 
 .hero-copy h1 {
-  font-family: "Cormorant Garamond", serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 44px;
   font-weight: 300;
   line-height: 1.15;
@@ -163,7 +155,7 @@
 .stat {
 }
 .stat-num {
-  font-family: "Cormorant Garamond", serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 28px;
   font-weight: 600;
   color: var(--gold-light);
@@ -187,7 +179,7 @@
 }
 
 .right-panel::before {
-  content: "";
+  content: '';
   position: absolute;
   top: 0;
   left: 0;
@@ -201,7 +193,7 @@
 }
 
 .form-header h2 {
-  font-family: "Cormorant Garamond", serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 30px;
   font-weight: 400;
   color: var(--navy);
@@ -235,7 +227,7 @@
   border: 1px solid #d0dae5;
   border-radius: 8px;
   padding: 0 16px;
-  font-family: "DM Sans", sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-size: 14px;
   color: var(--navy);
   background: #f8fafc;
@@ -298,7 +290,7 @@
   background: linear-gradient(110deg, #c9a84c, #e8c97a);
   border: none;
   border-radius: 8px;
-  font-family: "DM Sans", sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-size: 14px;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -342,7 +334,7 @@
   background: transparent;
   border: 1px solid #d0dae5;
   border-radius: 8px;
-  font-family: "DM Sans", sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-size: 13px;
   font-weight: 400;
   color: #5a6a7e;

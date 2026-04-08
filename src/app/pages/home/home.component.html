@@ -56,7 +56,7 @@
             <h2>Gerenciamento de Voos</h2>
           </div>
           <div class="header-actions">
-            <button class="btn btn-primary" (click)="openCreateModal()">Novo Voo</button>
+            <button class="btn btn-primary" (click)="openCreateModal()" style="margin-right: 10px">Novo Voo</button>
             <button class="btn btn-secondary" (click)="openChairsModal()">Mapa</button>
           </div>
         </div>
@@ -152,13 +152,22 @@
               <select id="flight-num" [(ngModel)]="currentFlight.seat" name="num" required>
                 <option value="">Seleccione um assento</option>
 
-                <option *ngFor="let seat of seats" [value]="seat">
-                  {{ seat }}
-                </option>
+                <!-- 👇 asiento actual (aunque esté ocupado) -->
+                <option *ngIf="showEditModal" [value]="currentFlight.seat">{{ currentFlight.seat }}</option>
+
+                @if (showEditModal) {
+                  <option *ngFor="let seat of seats.concat([currentFlight.seat])" [value]="seat">
+                    {{ seat }}
+                  </option>
+                } @else {
+                  <option *ngFor="let seat of seats" [value]="seat">
+                    {{ seat }}
+                  </option>
+                }
               </select>
             </div>
             <div style="display: flex; flex-direction: row; flex: 1">
-              <div class="form-group" style="width: 50%">
+              <div class="form-group" style="width: 50%; margin-right: 25px">
                 <label for="flight-orig">Origem</label>
                 <input id="flight-orig" style="margin-right: 10px" type="text" [(ngModel)]="currentFlight.orig" name="orig" required />
               </div>
@@ -168,13 +177,22 @@
               </div>
             </div>
             <div style="display: flex; flex-direction: row; flex: 1">
-              <div class="form-group" style="width: 50%">
-                <label for="flight-dest">Entrada</label>
-                <input id="flight-dest" style="margin-right: 10px" type="number" max="23" min="0" [(ngModel)]="currentFlight.entrada" name="dest" required />
+              <div class="form-group" style="width: 50%; margin-right: 25px">
+                <label for="flight-inside">Entrada</label>
+                <input
+                  id="flight-inside"
+                  style="margin-right: 10px"
+                  type="number"
+                  max="23"
+                  min="0"
+                  [(ngModel)]="currentFlight.entrada"
+                  name="entrada"
+                  required
+                />
               </div>
               <div class="form-group" style="width: 50%">
-                <label for="flight-dest">Saida</label>
-                <input id="flight-dest" type="number" max="23" min="0" [(ngModel)]="currentFlight.saida" name="dest" required />
+                <label for="flight-outside">Saida</label>
+                <input id="flight-outside" type="number" max="23" min="0" [(ngModel)]="currentFlight.saida" name="saida" required />
               </div>
             </div>
             <div class="form-group">
